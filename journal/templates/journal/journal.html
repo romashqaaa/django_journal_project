@@ -3,12 +3,11 @@
 {% block title %}Журнал: {{ group.name }} - {{ subject.title }}{% endblock %}
 
 {% block content %}
-    <h2>Журнал группы "{{ group.name }}"</h2>
-    <h3>Предмет: {{ subject.title }}</h3>
+    <h2>Журнал группы «{{ group.name }}»</h2>
+    <p class="subtitle">Предмет: {{ subject.title }}</p>
 
     <hr>
 
-    {# --- Форма добавления оценки --- #}
     <h3>Добавить оценку</h3>
     <form method="post">
         {% csrf_token %}
@@ -18,35 +17,38 @@
 
     <hr>
 
-    {# --- Таблица с оценками --- #}
     <h3>Успеваемость</h3>
-    <table border="1" style="width: 100%; border-collapse: collapse;">
+    <table>
         <thead>
             <tr>
-                <th style="padding: 8px;">Студент</th>
-                <th style="padding: 8px;">Оценки</th>
+                <th>Студент</th>
+                <th>Оценки</th>
             </tr>
         </thead>
         <tbody>
             {% for item in journal_data %}
                 <tr>
-                    <td style="padding: 8px;">
-    {% for grade in item.grades %}
-        <span style="font-size: 1.2em; margin-right: 5px; border: 1px solid #ccc; padding: 2px 5px;">
-            {{ grade.value }}
-            <a href="{% url 'grade_edit' grade_id=grade.id %}" title="Редактировать">✏️</a>
-            <a href="{% url 'grade_delete' grade_id=grade.id %}" title="Удалить">❌</a>
-        </span>
-    {% empty %}
-        Оценок нет
-    {% endfor %}
-</td>
-                    <td style="padding: 8px;">
-                        {% for grade in item.grades %}
-                            <span style="font-size: 1.2em; margin-right: 10px;">{{ grade }}</span>
-                        {% empty %}
-                            Оценок нет
-                        {% endfor %}
+                    <td>{{ item.student.user.last_name }} {{ item.student.user.first_name }}</td>
+                    <td>
+                        <div class="grades-row">
+                            {% for grade in item.grades %}
+                                <span class="grade-chip">
+                                    <span class="grade-value">{{ grade.value }}</span>
+                                    <a href="{% url 'grade_edit' grade_id=grade.id %}" class="icon-btn icon-btn--edit" title="Редактировать" aria-label="Редактировать">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>
+                                        </svg>
+                                    </a>
+                                    <a href="{% url 'grade_delete' grade_id=grade.id %}" class="icon-btn icon-btn--delete" title="Удалить" aria-label="Удалить">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                                        </svg>
+                                    </a>
+                                </span>
+                            {% empty %}
+                                <span class="empty-text">Оценок нет</span>
+                            {% endfor %}
+                        </div>
                     </td>
                 </tr>
             {% endfor %}
@@ -54,5 +56,10 @@
     </table>
 
     <hr>
-    <a href="{% url 'groups_for_subject' subject_id=subject.id %}">Назад к списку групп</a>
+    <a href="{% url 'groups_for_subject' subject_id=subject.id %}" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        Назад к списку групп
+    </a>
 {% endblock %}

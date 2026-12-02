@@ -1,30 +1,517 @@
-body{
-    font-family: sans-serif;
-    background-color: #f4f4f4;
-    color: #333;
-    width: 80%;
-    max-width: 960px;
-    margin: 20px auto;
-    border: 1px solid #ddd;
-    padding: 20px;
+:root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-soft: #eef2ff;
+    --danger: #dc2626;
+    --danger-soft: #fee2e2;
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --error-bg: #fee2e2;
+    --error-text: #991b1b;
+    --radius: 12px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
 }
 
-header, footer{
-    text-align: center;
-    padding: 10px 0;
-
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-nav a{
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+svg {
+    flex-shrink: 0;
+}
+
+/* --- Шапка и навигация --- */
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
     text-decoration: none;
-    color: #007bff;
-    margin: 0 10px;
+    letter-spacing: -0.01em;
 }
 
-nav a:hover{
-    text-decoration: underline;
+.brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
 }
 
-main h2{
-    color: #555;
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-links,
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.92rem;
+    padding: 7px 11px;
+    border-radius: 8px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-link:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+}
+
+.logout-form {
+    display: inline;
+    margin: 0;
+}
+
+/* --- Контейнер и карточка --- */
+.container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+}
+
+/* --- Типографика и ссылки --- */
+main h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+    letter-spacing: -0.02em;
+}
+
+main h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 20px 0 12px;
+    color: var(--text);
+}
+
+main h4 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--primary);
+}
+
+main p {
+    color: #334155;
+    margin-bottom: 14px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 0.98rem;
+    font-weight: 500;
+}
+
+.empty-text {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Красивые ссылки в контенте */
+main a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+main a:hover {
+    color: var(--primary-hover);
+}
+
+main p > a,
+main td > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    background: var(--primary-soft);
+    border-radius: 7px;
+    font-size: 0.9rem;
+}
+
+main p > a:hover,
+main td > a:hover {
+    background: #e0e7ff;
+    color: var(--primary-hover);
+}
+
+/* Ссылка «Назад» */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted) !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.15s ease;
+}
+
+.back-link:hover {
+    border-color: var(--primary);
+    color: var(--primary) !important;
+    background: var(--primary-soft);
+}
+
+main hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+}
+
+/* --- Списки (кликабельные карточки-ссылки) --- */
+main ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+}
+
+main ul li {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+main ul li:has(> a) {
+    padding: 0;
+}
+
+main ul li:not(:has(> a)) {
+    padding: 12px 16px;
+}
+
+main ul li > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    width: 100%;
+    color: var(--text);
+    font-weight: 500;
+}
+
+main ul li > a::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background-color: var(--muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") no-repeat center;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") no-repeat center;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+main ul li:hover {
+    border-color: var(--primary);
+    background: var(--surface);
+    box-shadow: 0 2px 10px rgba(79, 70, 229, 0.08);
+}
+
+main ul li:hover > a {
+    color: var(--primary);
+}
+
+main ul li:hover > a::after {
+    background-color: var(--primary);
+    transform: translateX(3px);
+}
+
+/* --- Таблицы --- */
+main table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+    margin: 16px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--border);
+}
+
+main thead {
+    background: #f8fafc;
+}
+
+main th {
+    text-align: left;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+main td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: middle;
+}
+
+main tbody tr:last-child td {
+    border-bottom: none;
+}
+
+main tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* --- Чипы оценок и SVG-кнопки действий --- */
+.grades-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.grade-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 6px 4px 10px;
+}
+
+.grade-value {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-right: 4px;
+}
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    color: var(--muted) !important;
+    background: transparent !important;
+    padding: 0 !important;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn--edit:hover {
+    background: var(--primary-soft) !important;
+    color: var(--primary) !important;
+}
+
+.icon-btn--delete:hover {
+    background: var(--danger-soft) !important;
+    color: var(--danger) !important;
+}
+
+/* --- Формы и кнопки --- */
+main form {
+    max-width: 520px;
+    margin: 16px 0;
+}
+
+main form p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+main label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+main input[type="text"],
+main input[type="password"],
+main input[type="number"],
+main input[type="email"],
+main input[type="date"],
+main select,
+main textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--surface);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+main input:focus,
+main select:focus,
+main textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+button,
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--primary);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+button:hover,
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-outline:hover {
+    background: var(--bg);
+    border-color: #cbd5e1;
+}
+
+/* --- Flash-сообщения --- */
+.messages {
+    list-style: none;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    background: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid #bbf7d0;
+}
+
+.message.error {
+    background: var(--error-bg);
+    color: var(--error-text);
+    border: 1px solid #fecaca;
+}
+
+/* --- Футер --- */
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 0.875rem;
 }

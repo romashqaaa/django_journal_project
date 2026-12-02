@@ -1,42 +1,50 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Электронный журнал {% endblock %}</title>
-    <!-- Добавлена закрывающая скобка > в конце строки -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Электронный журнал{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <header>
-        <h1>Электронный журнал</h1>
-        {% include 'includes/navigation.html' %}
-        <hr>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="{% url 'index' %}" class="brand">
+                <span class="brand-logo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                    </svg>
+                </span>
+                <span>Электронный журнал</span>
+            </a>
+            {% include 'includes/navigation.html' %}
+        </div>
     </header>
 
-    {% if messages %}
-        <div style="padding: 10px; margin: 10px 0; border: 1px solid #ddd;">
-            <ul style="margin: 0; padding: 0; list-style-type: none;">
+    <div class="container">
+        {% if messages %}
+            <ul class="messages">
                 {% for message in messages %}
-                    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}
-                        style="background-color: #dff0d8; color: #3c763d; padding: 10px;">
+                    <li class="message {% if message.tags %}{{ message.tags }}{% endif %}">
                         {{ message }}
                     </li>
                 {% endfor %}
             </ul>
-        </div>
-    {% endif %}
+        {% endif %}
 
-    <main>
-        <!-- Блок content теперь указан ровно один раз -->
-        {% block content %}
-            <p>Это электронный журнал, смотрите оценки</p>
-        {% endblock %}
-    </main>
-    
-    <footer style="margin-top: 50px;">
-        <hr>
-        <!-- Исправлен спецсимвол копирайта на &copy; -->
+        <main class="card">
+            {% block content %}
+                <h2>Добро пожаловать!</h2>
+                <p>Система учёта успеваемости для студентов, преподавателей и учебной части.</p>
+            {% endblock %}
+        </main>
+    </div>
+
+    <footer class="site-footer">
         <p>&copy; 2026 Электронный журнал</p>
     </footer>
 </body>
