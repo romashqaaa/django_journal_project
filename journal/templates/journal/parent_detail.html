@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Родитель: {{ parent }}{% endblock %}
+
+{% block content %}
+    <h2>Профиль родителя</h2>
+    <p>
+        <strong>ФИО:</strong> {{ parent }}<br>
+        <strong>Логин:</strong> {{ parent.user.username }}
+    </p>
+
+    <hr>
+    <h3>Привязанные дети (студенты)</h3>
+    {% if children %}
+        <ul>
+            {% for child in children %}
+                <li>
+                    <a href="{% url 'student_detail' student_id=child.pk %}">
+                        {{ child }} ({{ child.group.name }})
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="empty-text">К этому родителю пока не привязано ни одного студента.</p>
+    {% endif %}
+
+    <hr>
+    <p>
+        <a href="{% url 'parent_edit' parent.pk %}">Редактировать</a>
+        <a href="{% url 'parents' %}">Назад к списку</a>
+    </p>
+{% endblock %}

@@ -79,3 +79,17 @@ class Attendance(models.Model):
     def __str__(self):
         status = "Присутствовал(а)" if self.present else "Отсутствовал(а)"
         return f"{self.student} - {self.subject}: {status} ({self.date})"
+
+
+class Parent(models.Model):
+    user = models.OneToOneField(
+        CustomUser,
+        on_delete=models.CASCADE,
+        primary_key=True,
+        limit_choices_to={'role': CustomUser.Role.PARENT},
+    )
+    children = models.ManyToManyField(Student, related_name='parents', blank=True)
+
+    def __str__(self):
+        full_name = f'{self.user.last_name} {self.user.first_name}'.strip()
+        return full_name or self.user.username

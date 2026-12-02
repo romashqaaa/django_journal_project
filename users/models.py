@@ -7,6 +7,7 @@ class CustomUser(AbstractUser):
         STUDENT = 'STUDENT', 'Студент'
         TEACHER = 'TEACHER', 'Преподаватель'
         DEAN = 'DEAN', 'Завуч'
+        PARENT = 'PARENT', 'Родитель'
     role = models.CharField(
         max_length=50,
         choices=Role.choices,

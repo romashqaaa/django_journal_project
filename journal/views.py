@@ -5,9 +5,9 @@ from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views import generic
 from django.views import View
-from .models import Group, Student, Teacher, Subject, Grade
-from .forms import GroupForm, StudentForm, GradeForm, TeacherForm, SubjectForm
-from .mixins import TeacherRequiredMixin, DeanRequiredMixin, StudentRequiredMixin, StudentOrTeacherRequiredMixin
+from .models import Group, Student, Teacher, Subject, Grade, Parent
+from .forms import GroupForm, StudentForm, GradeForm, TeacherForm, SubjectForm, ParentForm
+from .mixins import TeacherRequiredMixin, DeanRequiredMixin, StudentRequiredMixin, StudentOrTeacherRequiredMixin, ParentRequiredMixin
 from users.forms import CustomUserCreationForm
 from collections import OrderedDict
 from django.contrib.auth.decorators import login_required
@@ -567,4 +567,91 @@ def login_redirect_view(request):
         return redirect('teacher_subjects')
     elif user.role == CustomUser.Role.STUDENT:
         return redirect('student_grades')
+    elif user.role == CustomUser.Role.PARENT:
+        return redirect('parent_dashboard')
     return redirect('index')
+
+# ---- РОДИТЕЛИ (CRUD для Завуча) ----
+class ParentListView(DeanRequiredMixin, ListView):
+    model = Parent
+    template_name = 'journal/parent_list.html'
+    context_object_name = 'parents'
+
+    def get_queryset(self):
+        return super().get_queryset().select_related('user').order_by('user__last_name')
+
+
+class ParentDetailView(DeanRequiredMixin, DetailView):
+    model = Parent
+    template_name = 'journal/parent_detail.html'
+    context_object_name = 'parent'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['children'] = self.object.children.select_related('user', 'group').order_by('user__last_name')
+        return context
+
+
+class ParentCreateView(DeanRequiredMixin, CreateView):
+    model = Parent
+    form_class = ParentForm
+    template_name = 'journal/parent_form.html'
+    success_url = reverse_lazy('parents')
+
+    def form_valid(self, form):
+        messages.success(self.request, f"Родитель '{form.instance}' успешно добавлен!")
+        return super().form_valid(form)
+
+
+class ParentUpdateView(DeanRequiredMixin, UpdateView):
+    model = Parent
+    form_class = ParentForm
+    template_name = 'journal/parent_form.html'
+    success_url = reverse_lazy('parents')
+
+    def form_valid(self, form):
+        messages.success(self.request, f"Данные родителя '{form.instance}' обновлены!")
+        return super().form_valid(form)
+
+
+class ParentDeleteView(DeanRequiredMixin, DeleteView):
+    model = Parent
+    template_name = 'journal/parent_confirm_delete.html'
+    success_url = reverse_lazy('parents')
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+        messages.success(self.request, f"Родитель '{self.object}' удален!")
+        return super().post(request, *args, **kwargs)
+
+class ParentDashboardView(ParentRequiredMixin, TemplateView):
+    template_name = 'journal/parent_dashboard.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        try:
+            parent = self.request.user.parent
+        except Parent.DoesNotExist:
+            parent = None
+
+        children_data = []
+        if parent:
+            children = parent.children.select_related('user', 'group').order_by('user__last_name')
+            for child in children:
+                grades = child.grades.select_related('subject').order_by('subject__title', '-date')
+                grades_by_subject = OrderedDict()
+                for grade in grades:
+                    subject_title = grade.subject.title
+                    if subject_title not in grades_by_subject:
+                        grades_by_subject[subject_title] = []
+                    grades_by_subject[subject_title].append(grade)
+
+                children_data.append({
+                    'student': child,
+                    'grades_by_subject': grades_by_subject,
+                })
+
+        context['parent'] = parent
+        context['children_data'] = children_data
+        return context

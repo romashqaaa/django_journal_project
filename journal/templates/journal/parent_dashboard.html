@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Личный кабинет родителя{% endblock %}
+
+{% block content %}
+    <h2>Личный кабинет родителя</h2>
+
+    {% if parent %}
+        <p class="subtitle">Успеваемость ваших детей</p>
+
+        {% if children_data %}
+            {% for item in children_data %}
+                <hr>
+                <h3>
+                    <a href="{% url 'student_detail' student_id=item.student.pk %}">
+                        {{ item.student }}
+                    </a>
+                    <span class="empty-text">— группа {{ item.student.group.name }}</span>
+                </h3>
+
+                {% if item.grades_by_subject %}
+                    {% for subject, grades in item.grades_by_subject.items %}
+                        <div style="margin-bottom: 16px;">
+                            <h4>{{ subject }}</h4>
+                            <div class="grades-row">
+                                {% for grade in grades %}
+                                    <span class="grade-chip">
+                                        <span class="grade-value">{{ grade.value }}</span>
+                                    </span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty-text">Оценок пока нет.</p>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            <p class="empty-text">К вашему аккаунту пока не привязано ни одного ребенка. Обратитесь к завучу.</p>
+        {% endif %}
+    {% else %}
+        <p style="color: #dc2626;">Ваш аккаунт не связан с профилем родителя. Обратитесь к завучу.</p>
+    {% endif %}
+{% endblock %}

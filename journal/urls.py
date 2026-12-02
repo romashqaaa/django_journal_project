@@ -60,4 +60,12 @@ urlpatterns = [
     path('signup/', views.SignUpView.as_view(), name='signup'),
 
     path('login-redirect/', views.login_redirect_view, name='login_redirect'),
+
+    # ---- РОДИТЕЛИ ----
+    path('parent-dashboard/', views.ParentDashboardView.as_view(), name='parent_dashboard'),
+    path('parents/', views.ParentListView.as_view(), name='parents'),
+    path('parent/add/', views.ParentCreateView.as_view(), name='parent_add'),
+    path('parent/<int:pk>/', views.ParentDetailView.as_view(), name='parent_detail'),
+    path('parent/<int:pk>/edit/', views.ParentUpdateView.as_view(), name='parent_edit'),
+    path('parent/<int:pk>/delete/', views.ParentDeleteView.as_view(), name='parent_delete'),
 ]

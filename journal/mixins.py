@@ -87,5 +87,22 @@ class StudentOrTeacherRequiredMixin(AccessMixin):
             student_id = self.kwargs.get('student_id')
             if student_id == request.user.id:
                 return super().dispatch(request, *args, **kwargs)
-
+        # Если это родитель — проверяем, привязан ли к нему этот студент
+        if request.user.role == CustomUser.Role.PARENT:
+            student_id = self.kwargs.get('student_id')
+            if hasattr(request.user, 'parent') and request.user.parent.children.filter(pk=student_id).exists():
+                return super().dispatch(request, *args, **kwargs)
         return self.handle_no_permission()
+
+class ParentRequiredMixin(AccessMixin):
+    """
+    Миксин, который дает доступ только пользователям с ролью Родитель.
+    """
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
+
+        if request.user.role != CustomUser.Role.PARENT:
+            return self.handle_no_permission()
+
+        return super().dispatch(request, *args, **kwargs)

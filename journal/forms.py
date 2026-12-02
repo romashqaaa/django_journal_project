@@ -1,6 +1,6 @@
 # journal/forms.py
 from django import forms
-from .models import Group, Student, Grade, Teacher, Subject
+from .models import Group, Student, Grade, Teacher, Subject, Parent
 
 
 class GroupForm(forms.ModelForm):
@@ -38,3 +38,8 @@ class SubjectForm(forms.ModelForm):
     class Meta:
         model = Subject
         fields = ['title', 'teachers']
+
+class ParentForm(forms.ModelForm):
+    class Meta:
+        model = Parent
+        fields = ['user', 'children']
