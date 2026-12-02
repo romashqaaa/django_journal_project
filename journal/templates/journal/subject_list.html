@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Список предметов</h2>
+    <a href="{% url 'subject_add' %}">Добавить предмет</a>
+    
+    <table border="1" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th>Название предмета</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for subject in subjects %}
+                <tr>
+                    <td>{{ subject.title }}</td>
+                    <td>
+                        <a href="{% url 'subject_detail' subject.pk %}">Детали</a> |
+                        <a href="{% url 'subject_edit' subject.pk %}">Редактировать</a> |
+                        <a href="{% url 'subject_delete' subject.pk %}">Удалить</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="2">Предметов пока нет.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Детали студента</h2>
+    <p><strong>Студент:</strong> {{ student.last_name }} {{ student.first_name }}</p>
+    
+    <!-- Вывод названия группы из созданной переменной -->
+    <p><strong>Группа:</strong> {{ group_name }}</p>
+
+    <!-- Остальной код (ссылки на редактирование, удаление и т.д.) -->
+    <a href="{% url 'students' %}">Назад к списку</a>
+{% endblock %}

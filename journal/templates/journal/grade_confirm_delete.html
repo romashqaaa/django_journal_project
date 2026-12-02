@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Подтверждение удаления{% endblock %}
+
+{% block content %}
+    <h2>Удаление оценки</h2>
+    <p>
+        Вы уверены, что хотите удалить оценку
+        <strong>"{{ grade.value }}"</strong> для студента
+        <strong>{{ grade.student }}</strong> по предмету
+        <strong>"{{ grade.subject.title }}"</strong>?
+    </p>
+    <p>Это действие необратимо.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Да, удалить</button>
+        <a href="{{ view.get_success_url }}">Отмена</a>
+    </form>
+{% endblock %}

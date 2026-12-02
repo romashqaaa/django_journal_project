@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Журнал: {{ group.name }} - {{ subject.title }}{% endblock %}
+
+{% block content %}
+    <h2>Журнал группы "{{ group.name }}"</h2>
+    <h3>Предмет: {{ subject.title }}</h3>
+
+    <hr>
+
+    {# --- Форма добавления оценки --- #}
+    <h3>Добавить оценку</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <hr>
+
+    {# --- Таблица с оценками --- #}
+    <h3>Успеваемость</h3>
+    <table border="1" style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th style="padding: 8px;">Студент</th>
+                <th style="padding: 8px;">Оценки</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in journal_data %}
+                <tr>
+                    <td style="padding: 8px;">
+    {% for grade in item.grades %}
+        <span style="font-size: 1.2em; margin-right: 5px; border: 1px solid #ccc; padding: 2px 5px;">
+            {{ grade.value }}
+            <a href="{% url 'grade_edit' grade_id=grade.id %}" title="Редактировать">✏️</a>
+            <a href="{% url 'grade_delete' grade_id=grade.id %}" title="Удалить">❌</a>
+        </span>
+    {% empty %}
+        Оценок нет
+    {% endfor %}
+</td>
+                    <td style="padding: 8px;">
+                        {% for grade in item.grades %}
+                            <span style="font-size: 1.2em; margin-right: 10px;">{{ grade }}</span>
+                        {% empty %}
+                            Оценок нет
+                        {% endfor %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <hr>
+    <a href="{% url 'groups_for_subject' subject_id=subject.id %}">Назад к списку групп</a>
+{% endblock %}

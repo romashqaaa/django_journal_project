@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Детали учителя</h2>
+    <p><strong>ФИО:</strong> {{ teacher.user.last_name }} {{ teacher.user.first_name }} {{ teacher.born_date }}</p>
+    
+    <a href="{% url 'teacher_edit' teacher.pk %}">Редактировать</a> |
+    <a href="{% url 'teachers' %}">Назад к списку</a>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }}Cтуденты - Электронный журнал {% endblock %}
+
+{% block content %}
+    <h2>{{ page_title }}</h2>
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'student_add' %}">Добавить студента</a> 
+            
+        </a>
+    </div>
+    <p>Ниже представлен список студентов:</p>
+        <ul>
+            {% for student in students %}
+                <li>
+                    <a href="{% url 'student_detail' student.id %}">
+                        {{ student.first_name }} {{ student.last_name }}
+                    </a>
+                </li>
+            {% endfor %}
+</ul>
+
+{% endblock %}

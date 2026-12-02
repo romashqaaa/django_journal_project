@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои предметы{% endblock %}
+
+{% block content %}
+    <h2>Мои предметы</h2>
+    <p>Выберите предмет, чтобы перейти к списку групп.</p>
+
+    {% if subjects %}
+        <ul>
+            {% for subject in subjects %}
+                <li>
+                    {# Ссылка пока никуда не ведет, мы сделаем это на следующем уроке #}
+                    <a href="{% url 'groups_for_subject' subject_id=subject.id %}">{{ subject.title }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>За вами не закреплено ни одного предмета. Обратитесь к завучу.</p>
+    {% endif %}
+{% endblock %}

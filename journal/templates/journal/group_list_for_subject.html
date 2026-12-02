@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Группы по предмету: {{ subject.title }}{% endblock %}
+
+{% block content %}
+    <h2>Предмет: {{ subject.title }}</h2>
+    <p>Выберите группу для просмотра журнала успеваемости.</p>
+
+    {% if groups %}
+        <ul>
+            {% for group in groups %}
+                <li>
+                    {# Эта ссылка пока никуда не ведет. Мы реализуем ее на следующем уроке. #}
+                    <a href="{% url 'journal' subject_id=subject.id group_id=group.id %}">{{ group.name }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>К этому предмету еще не привязана ни одна группа.</p>
+    {% endif %}
+
+    <hr>
+    <a href="{% url 'teacher_subjects' %}">Назад к списку моих предметов</a>
+{% endblock %}

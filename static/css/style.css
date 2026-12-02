@@ -1,0 +1,30 @@
+body{
+    font-family: sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    width: 80%;
+    max-width: 960px;
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    padding: 20px;
+}
+
+header, footer{
+    text-align: center;
+    padding: 10px 0;
+
+}
+
+nav a{
+    text-decoration: none;
+    color: #007bff;
+    margin: 0 10px;
+}
+
+nav a:hover{
+    text-decoration: underline;
+}
+
+main h2{
+    color: #555;
+}

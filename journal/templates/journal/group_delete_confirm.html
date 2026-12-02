@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Подтверждение удаления {% endblock %}
+
+{% block content %}
+    <h2>Удаление группы</h2>
+
+    <p>Вы уверены что хотите удалить группу "{{ group.name }}"?</p>
+    <p>Это действие необратимо.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Да, удалить</button>
+        <a href="{% url 'group_detail' pk=group.id %}">Отмена</a>
+    </form>
+{% endblock %}

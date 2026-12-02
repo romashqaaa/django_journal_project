@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Детали предмета: {{ subject.title }}</h2>
+    
+    <h3>Учителя, ведущие предмет:</h3>
+    <ul>
+        {% for teacher in teachers %}
+            <li>{{ teacher.user.last_name }} {{ teacher.user.first_name }}</li>
+        {% empty %}
+            <li>Пока нет назначенных учителей.</li>
+        {% endfor %}
+    </ul>
+    
+    <hr style="margin: 20px 0;">
+    <a href="{% url 'subject_edit' subject.pk %}">Редактировать</a> |
+    <a href="{% url 'subjects' %}">Назад к списку</a>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Моя успеваемость{% endblock %}
+
+{% block content %}
+    <h2>Личный кабинет студента</h2>
+
+    {% if student %}
+        <p>
+            <strong>Студент:</strong> {{ student.user.last_name }} {{ student.user.first_name }}<br>
+            <strong>Группа:</strong> {{ student.group.name }}
+        </p>
+        <hr>
+        <h3>Моя успеваемость</h3>
+
+        {% if grades_by_subject %}
+            {% for subject, grades in grades_by_subject.items %}
+                <div style="margin-bottom: 20px;">
+                    <h4>{{ subject }}</h4>
+                    <p style="font-size: 1.2em;">
+                        {% for grade in grades %}
+                            <span style="margin-right: 15px;">{{ grade.value }}</span>
+                        {% endfor %}
+                    </p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>У вас пока нет ни одной оценки.</p>
+        {% endif %}
+    {% else %}
+        <p style="color: red;">Ваш аккаунт не связан с профилем студента. Обратитесь к завучу.</p>
+    {% endif %}
+{% endblock %}
